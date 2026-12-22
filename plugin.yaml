@@ -1,0 +1,7 @@
+code: rainmill.reporting
+name: Reporting
+description: Dashboards and reports whose indicators, charts, tables and breakdowns draw from any data source over a chosen period.
+author: Rainmill
+icon: chart-line
+homepage: https://github.com/rainmill/reporting-plugin
+license: MIT OR Apache-2.0

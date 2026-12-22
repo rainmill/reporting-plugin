@@ -7,6 +7,10 @@ bump is breaking and a patch is additive.
 
 ## [Unreleased]
 
+### Breaking
+
+- Requires Laterite 0.13: the plugin declares itself in `plugin.yaml` and lists its versions in `updates/version.yaml`.
+
 ### Added
 
 - First cut. Report dashboards for Laterite: a data source contract with periods, comparison and caching, indicators, line, bar, horizontal bar, doughnut, pie, percentage and table widgets, YAML dashboards on a 20-column grid, and a data source over any table.

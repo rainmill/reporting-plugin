@@ -445,7 +445,7 @@ async fn a_dashboard_is_described_and_a_chart_read_over_a_period() {
     let (db, _guard) = connect_test(&laterite_admin::builtin_migrations()).await;
     let mut registry = Registry::new();
     registry.set_owner(ReportingModule.id());
-    ReportingModule.register(&mut registry);
+    laterite_admin::manifest::register(&ReportingModule, &mut registry);
     registry.add(DataSourceReg::new(Arc::new(stand(None))));
     let ctx = RouteCtx::builder(db)
         .contributions(Arc::new(registry))

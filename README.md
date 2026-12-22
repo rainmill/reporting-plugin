@@ -49,7 +49,7 @@ The date column holds UTC text timestamps or dates.
 
 ```rust
 registry.add(
-    rainmill_reporting::DashboardReg::new("acme.sales", t!("Sales"), include_str!("../dashboards/sales.yaml"))
+    rainmill_reporting::DashboardReg::new("acme.sales", t!("Sales"), include_str!("../descriptors/dashboards/sales.yaml"))
         .icon("chart-bar")
         .permission("acme.orders.view"),
 );

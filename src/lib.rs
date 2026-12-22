@@ -51,10 +51,19 @@ pub fn module() -> Box<dyn Module> {
 /// The reporting plugin.
 pub struct ReportingModule;
 
+/// What `plugin.yaml` declares: the id, the name and what the plugin needs.
+fn manifest() -> &'static laterite_core::manifest::Manifest {
+    laterite_core::manifest!()
+}
+
 #[laterite_core::strata::async_trait]
 impl Module for ReportingModule {
     fn id(&self) -> ModuleId {
-        ModuleId::new(MODULE_ID)
+        manifest().id()
+    }
+
+    fn manifest(&self) -> Option<&'static laterite_core::manifest::Manifest> {
+        Some(manifest())
     }
 
     fn migrations(&self) -> MigrationSet {
