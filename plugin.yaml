@@ -5,3 +5,12 @@ author: Rainmill
 icon: chart-line
 homepage: https://github.com/rainmill/reporting-plugin
 license: MIT OR Apache-2.0
+permissions:
+  rainmill.reporting.view:
+    label: Open report dashboards
+    group: Reports
+    roles: [admin]
+  rainmill.reporting.manage:
+    label: Arrange report dashboards, for oneself and for everyone
+    group: Reports
+    roles: [admin]

@@ -15,7 +15,7 @@ use laterite_admin::chart::CHART_ASSETS;
 use laterite_admin::html::Markup;
 use laterite_admin::routes::{RouteCtx, Screen, ScreenReg};
 use laterite_admin::surface::{Control, Part, Request, Surface};
-use laterite_admin::{AdminRegistry, AuthenticatedUser, PageHead, Permission, Shell};
+use laterite_admin::{AdminRegistry, AuthenticatedUser, PageHead, Shell};
 use laterite_core::{t, Registry, Text};
 
 use crate::dashboard::{self, DashboardReg, Definition, View};
@@ -24,19 +24,6 @@ use crate::kinds;
 use crate::{CSS, MANAGE, VIEW};
 
 pub(crate) fn register(registry: &mut Registry) {
-    let group = || t!("Reports");
-    registry.add_permission(
-        Permission::new(VIEW, t!("Open report dashboards"), group())
-            .roles([laterite_admin::ROLE_ADMIN]),
-    );
-    registry.add_permission(
-        Permission::new(
-            MANAGE,
-            t!("Arrange report dashboards, for oneself and for everyone"),
-            group(),
-        )
-        .roles([laterite_admin::ROLE_ADMIN]),
-    );
     kinds::register(registry);
     registry.add_screen(
         ScreenReg::new("/reports", VIEW, Arc::new(Reports))
